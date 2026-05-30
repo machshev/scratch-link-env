@@ -1,0 +1,25 @@
+[project]
+name = "scratch"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "David James McCorrie", email = "james.mccorrie@lowrisc.org" }
+]
+requires-python = ">=3.13"
+dependencies = [
+"pyscrlink",
+# pyscrlink's gencert.py uses legacy pyOpenSSL APIs (X509.add_extensions,
+# X509Extension) that were removed in pyOpenSSL 25.0.0.
+"pyopenssl<25",
+# pyscrlink uses the legacy websockets.serve + run_until_complete pattern;
+# websockets 14.0 made the new asyncio API (needs a running loop) the default.
+"websockets<14",
+]
+
+[project.scripts]
+scratch = "scratch:main"
+
+[build-system]
+requires = ["uv_build>=0.9.30,<0.10.0"]
+build-backend = "uv_build"
